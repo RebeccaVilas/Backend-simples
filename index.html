@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Produtos</title>
+</head>
+<body>
+  <h1>Lista de Produtos</h1>
+  <ul id="lista"></ul>
+
+  <a href="cadastro.html">Cadastrar Produto</a>
+
+  <script>
+    fetch("http://localhost:3000/produtos")
+      .then(res => res.json())
+      .then(data => {
+        const lista = document.getElementById("lista");
+        data.forEach(p => {
+          const li = document.createElement("li");
+          li.innerText = p.nome + " - R$ " + p.preco;
+          lista.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>
